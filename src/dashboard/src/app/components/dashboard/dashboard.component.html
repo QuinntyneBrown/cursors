@@ -1,0 +1,38 @@
+<mat-toolbar color="primary" class="app-toolbar">
+  <mat-icon class="toolbar-icon">satellite_alt</mat-icon>
+  <span class="toolbar-title">Telemetry Dashboard</span>
+  <span class="toolbar-spacer"></span>
+  <span class="toolbar-subtitle">Space &amp; Defense Data Platform</span>
+</mat-toolbar>
+
+<div class="dashboard-content">
+  <div class="dashboard-grid">
+    <mat-card class="query-card" appearance="outlined">
+      <mat-card-content>
+        <app-query-form (querySubmit)="onQuerySubmit($event)" />
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="chart-card" appearance="outlined">
+      <mat-card-content>
+        <app-time-chart [dataPoints]="dataPoints()" />
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="table-card" appearance="outlined">
+      <mat-card-content>
+        <app-results-table
+          [dataPoints]="dataPoints()"
+          [loading]="loading()"
+          [hasMore]="hasMore()"
+          [totalCount]="totalCount()"
+          [currentPage]="currentPage()"
+          [pageSize]="pageSize()"
+          (loadMore)="onLoadMore()"
+          (pageChange)="onPageChange($event)"
+          (modeChange)="onModeChange($event)"
+        />
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

@@ -1,0 +1,71 @@
+<form [formGroup]="queryForm" (ngSubmit)="onSubmit()" class="query-form">
+  <h2 class="form-title">Data Point Query</h2>
+
+  <div class="form-row">
+    <mat-form-field appearance="outline" class="identifiers-field">
+      <mat-label>Unique Identifiers</mat-label>
+      <mat-select formControlName="uniqueIdentifiers" multiple>
+        @for (id of availableIdentifiers; track id) {
+          <mat-option [value]="id">{{ id }}</mat-option>
+        }
+      </mat-select>
+      @if (queryForm.get('uniqueIdentifiers')?.hasError('required')) {
+        <mat-error>Select at least one identifier</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="form-row datetime-row">
+    <mat-form-field appearance="outline" class="datetime-field">
+      <mat-label>Start DateTime</mat-label>
+      <input matInput type="datetime-local" step="1" formControlName="startDate" />
+      @if (queryForm.get('startDate')?.hasError('required')) {
+        <mat-error>Start date is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="ms-field">
+      <mat-label>Start ms</mat-label>
+      <input matInput type="number" formControlName="startMs" min="0" max="999" placeholder="0-999" />
+      @if (queryForm.get('startMs')?.hasError('min') || queryForm.get('startMs')?.hasError('max')) {
+        <mat-error>0-999</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="form-row datetime-row">
+    <mat-form-field appearance="outline" class="datetime-field">
+      <mat-label>End DateTime</mat-label>
+      <input matInput type="datetime-local" step="1" formControlName="endDate" />
+      @if (queryForm.get('endDate')?.hasError('required')) {
+        <mat-error>End date is required</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="ms-field">
+      <mat-label>End ms</mat-label>
+      <input matInput type="number" formControlName="endMs" min="0" max="999" placeholder="0-999" />
+      @if (queryForm.get('endMs')?.hasError('min') || queryForm.get('endMs')?.hasError('max')) {
+        <mat-error>0-999</mat-error>
+      }
+    </mat-form-field>
+  </div>
+
+  @if (queryForm.hasError('startAfterEnd')) {
+    <p class="form-error">Start datetime must be before end datetime.</p>
+  }
+  @if (queryForm.hasError('rangeExceeded')) {
+    <p class="form-error">Time range must not exceed 10 minutes.</p>
+  }
+
+  <div class="form-actions">
+    <button mat-raised-button type="button" (click)="prefillLastFiveMinutes()">
+      <mat-icon>schedule</mat-icon>
+      Last 5 min
+    </button>
+    <button mat-raised-button color="primary" type="submit" [disabled]="queryForm.invalid">
+      <mat-icon>search</mat-icon>
+      Query
+    </button>
+  </div>
+</form>

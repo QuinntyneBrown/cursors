@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net" modified="2026-03-20T00:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram id="c4-container" name="C4 Container - Telemetry Data Platform">
+    <mxGraphModel dx="1622" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="C4 Container Diagram — Telemetry Data Platform" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=18;fontStyle=1;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="330" y="10" width="510" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- Dashboard User (Person) -->
+        <mxCell id="dashboard_user" value="&lt;b&gt;Dashboard User&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Person]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Human operator monitoring&lt;br&gt;and querying telemetry data.&lt;/font&gt;" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;container=0;spriteWidth=48;spriteHeight=48;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;fontSize=12;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6F;" vertex="1" parent="1">
+          <mxGeometry x="490" y="55" width="180" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Telemetry Source (External System) -->
+        <mxCell id="telemetry_source" value="&lt;b&gt;Telemetry Source&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[External System]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Publishes telemetry at&lt;br&gt;10 Hz per identifier.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;container=0;labelBackgroundColor=none;fillColor=#999999;fontColor=#ffffff;strokeColor=#8A8A8A;fontSize=12;align=center;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="20" y="370" width="220" height="120" as="geometry" />
+        </mxCell>
+
+        <!-- System Boundary -->
+        <mxCell id="system_boundary" value="Telemetry Data Platform [System Boundary]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#444444;dashed=1;dashPattern=5 5;fontSize=14;fontStyle=1;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="290" y="240" width="850" height="500" as="geometry" />
+        </mxCell>
+
+        <!-- Angular Dashboard Container -->
+        <mxCell id="angular_dashboard" value="&lt;b&gt;Angular Dashboard&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Angular 17 / TypeScript]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Single-page application providing&lt;br&gt;query forms, paginated data tables&lt;br&gt;(cursor and offset modes), and&lt;br&gt;time-series charts. Material dark theme.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;container=0;labelBackgroundColor=none;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;align=center;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="280" width="320" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- .NET Web API Container -->
+        <mxCell id="dotnet_api" value="&lt;b&gt;.NET Web API&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: ASP.NET Core 8 / C#]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;RESTful API exposing cursor-based&lt;br&gt;and skip/offset pagination endpoints.&lt;br&gt;Handles data ingestion, query execution,&lt;br&gt;and seed operations.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;container=0;labelBackgroundColor=none;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;align=center;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="420" y="490" width="320" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Couchbase Server Container -->
+        <mxCell id="couchbase" value="&lt;b&gt;Couchbase Server&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;[Container: Couchbase 7.x / N1QL]&lt;/font&gt;&lt;br&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px&quot;&gt;Document database storing telemetry&lt;br&gt;data points in the 'telemetry' bucket.&lt;br&gt;GSI indexes on (uniqueIdentifier, ust).&lt;/font&gt;" style="shape=mxgraph.c4.webBrowserContainer2;whiteSpace=wrap;html=1;container=0;labelBackgroundColor=none;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=12;align=center;rounded=1;arcSize=5;" vertex="1" parent="1">
+          <mxGeometry x="830" y="490" width="280" height="150" as="geometry" />
+        </mxCell>
+
+        <!-- Relationship: User -> Angular Dashboard -->
+        <mxCell id="rel_user_dashboard" value="Queries and views&lt;br&gt;telemetry data&lt;br&gt;[HTTPS / Browser]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#707070;strokeColor=#707070;" edge="1" source="dashboard_user" target="angular_dashboard" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relationship: Telemetry Source -> .NET API -->
+        <mxCell id="rel_source_api" value="Publishes telemetry batches&lt;br&gt;[HTTPS / JSON, 500 pts / 100ms]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#707070;strokeColor=#707070;" edge="1" source="telemetry_source" target="dotnet_api" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relationship: Angular Dashboard -> .NET API -->
+        <mxCell id="rel_dashboard_api" value="Calls REST API&lt;br&gt;[HTTPS / JSON]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;fontColor=#707070;strokeColor=#707070;" edge="1" source="angular_dashboard" target="dotnet_api" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Relationship: .NET API -> Couchbase -->
+        <mxCell id="rel_api_couchbase" value="Reads/writes data points&lt;br&gt;[Couchbase SDK / N1QL]" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;fontColor=#707070;strokeColor=#707070;" edge="1" source="dotnet_api" target="couchbase" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Legend -->
+        <mxCell id="legend_border" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#CCCCCC;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="830" y="280" width="280" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_title" value="&lt;b&gt;Legend&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="840" y="285" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_person" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#08427B;strokeColor=#073B6F;" vertex="1" parent="1">
+          <mxGeometry x="845" y="320" width="25" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_person_lbl" value="Person" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="315" width="60" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_container" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;strokeColor=#3C7FC0;" vertex="1" parent="1">
+          <mxGeometry x="845" y="348" width="25" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_container_lbl" value="Container" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="343" width="70" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_ext" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;strokeColor=#8A8A8A;" vertex="1" parent="1">
+          <mxGeometry x="845" y="376" width="25" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_ext_lbl" value="External System" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="371" width="110" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_boundary" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#444444;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="845" y="404" width="25" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="legend_boundary_lbl" value="System Boundary" style="text;html=1;align=left;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="880" y="399" width="120" height="30" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

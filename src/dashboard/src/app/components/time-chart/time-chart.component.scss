@@ -1,0 +1,23 @@
+.chart-container {
+  padding: 16px;
+}
+
+.chart-title {
+  margin: 0 0 12px 0;
+  font-weight: 400;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 360px;
+  width: 100%;
+}
+
+.empty-chart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  opacity: 0.5;
+  font-size: 14px;
+}

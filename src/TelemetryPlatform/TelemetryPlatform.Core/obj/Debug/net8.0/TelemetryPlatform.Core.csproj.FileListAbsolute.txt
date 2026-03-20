@@ -1,0 +1,12 @@
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\bin\Debug\net8.0\TelemetryPlatform.Core.deps.json
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\bin\Debug\net8.0\TelemetryPlatform.Core.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\bin\Debug\net8.0\TelemetryPlatform.Core.pdb
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.csproj.AssemblyReference.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.GeneratedMSBuildEditorConfig.editorconfig
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.AssemblyInfoInputs.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.AssemblyInfo.cs
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.csproj.CoreCompileInputs.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\refint\TelemetryPlatform.Core.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\TelemetryPlatform.Core.pdb
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Core\obj\Debug\net8.0\ref\TelemetryPlatform.Core.dll

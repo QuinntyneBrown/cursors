@@ -1,0 +1,26 @@
+-- =============================================================================
+-- N1QL Index Creation Script
+-- Traces to L2-1.4: Couchbase N1QL Indexes
+--
+-- This script creates the required indexes on the datapoints collection
+-- to support efficient queries by uniqueIdentifier and UST time range.
+--
+-- Usage: Execute via Couchbase Query Workbench or cbq shell.
+-- =============================================================================
+
+-- Primary index (for development and ad-hoc queries)
+CREATE PRIMARY INDEX IF NOT EXISTS `idx_datapoints_primary`
+    ON `telemetry`.`_default`.`datapoints`;
+
+-- Composite GSI index on (uniqueIdentifier, ust) for keyset/cursor pagination
+-- and time-range queries. This index covers the most common query pattern:
+-- WHERE uniqueIdentifier IN [...] AND ust >= $start AND ust <= $end
+-- ORDER BY ust ASC
+CREATE INDEX IF NOT EXISTS `idx_datapoints_uid_ust`
+    ON `telemetry`.`_default`.`datapoints`(`uniqueIdentifier`, `ust`);
+
+-- Verify indexes were created
+SELECT name, state, keyspace_id, index_key
+FROM system:indexes
+WHERE keyspace_id = "datapoints"
+ORDER BY name;

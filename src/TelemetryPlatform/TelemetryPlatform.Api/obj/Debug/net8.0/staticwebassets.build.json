@@ -1,0 +1,11 @@
+{
+  "Version": 1,
+  "Hash": "C5w07nK2TMgwCATwrFMC+CF6K9mm+UzHc2B/NAIKAyY=",
+  "Source": "TelemetryPlatform.Api",
+  "BasePath": "_content/TelemetryPlatform.Api",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [],
+  "Assets": []
+}

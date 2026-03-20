@@ -1,0 +1,5 @@
+{
+  "TelemetryPlatform.Api, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\projects\\cursors\\src\\TelemetryPlatform\\TelemetryPlatform.Api",
+  "TelemetryPlatform.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\projects\\cursors\\src\\TelemetryPlatform\\TelemetryPlatform.Core",
+  "TelemetryPlatform.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null": "C:\\projects\\cursors\\src\\TelemetryPlatform\\TelemetryPlatform.Infrastructure"
+}

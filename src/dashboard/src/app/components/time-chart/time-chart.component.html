@@ -1,0 +1,17 @@
+<div class="chart-container">
+  <h2 class="chart-title">Time-Series Chart</h2>
+  @if (chartData.datasets.length > 0) {
+    <div class="chart-wrapper">
+      <canvas
+        baseChart
+        type="line"
+        [data]="chartData"
+        [options]="chartOptions"
+      ></canvas>
+    </div>
+  } @else {
+    <div class="empty-chart">
+      <p>No data to chart. Submit a query to visualize data points.</p>
+    </div>
+  }
+</div>

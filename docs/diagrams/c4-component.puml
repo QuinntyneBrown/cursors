@@ -1,0 +1,55 @@
+@startuml C4_Component_Diagram
+' =============================================================================
+' C4 Component Diagram — .NET Web API Internals
+' Requirement Trace: L2-6.4 → L1-6 (Architecture Documentation)
+' =============================================================================
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Component.puml
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_TOP_DOWN()
+
+title C4 Component Diagram — .NET Web API (Telemetry Data Platform)
+
+Container(angular_dashboard, "Angular Dashboard", "Angular 17, TypeScript", "SPA for telemetry data visualization.")
+
+System_Ext(telemetry_source, "Telemetry Source", "External system publishing at 10 Hz.")
+
+Container_Boundary(api_boundary, ".NET Web API") {
+
+    Component(cursor_controller, "DataPointsCursorController", "ASP.NET Core Controller", "Handles GET /api/datapoints/cursor requests. Accepts uniqueIdentifiers, startUst, endUst, pageSize, and cursor parameters. Returns paginated results with nextCursor and hasMore.")
+
+    Component(paged_controller, "DataPointsPagedController", "ASP.NET Core Controller", "Handles GET /api/datapoints/paged requests. Accepts uniqueIdentifiers, startUst, endUst, page, and pageSize parameters. Returns paginated results with totalCount and totalPages.")
+
+    Component(seed_controller, "SeedController", "ASP.NET Core Controller", "Handles POST /api/seed requests. Triggers synthetic data generation for testing and development environments.")
+
+    Component(ingestion_service, "DataPointIngestionService", "C# Service", "Accepts batches of data points and upserts them into Couchbase. Handles 500 data points per 100ms cycle (5,000 inserts/sec). Implements IDataPointIngestionService.")
+
+    Component(cursor_repository, "CursorDataPointRepository", "C# Repository", "Executes N1QL keyset pagination queries using cursor-encoded WHERE predicates. Orders by ust ASC, META().id ASC with LIMIT pageSize+1 for hasMore detection.")
+
+    Component(offset_repository, "OffsetDataPointRepository", "C# Repository", "Executes N1QL OFFSET/LIMIT queries and COUNT(*) queries for total page computation. Implements IOffsetDataPointRepository.")
+
+    Component(connection_manager, "CouchbaseConnectionManager", "C# Infrastructure", "Manages Couchbase cluster connections, bucket lifecycle, and scope/collection access. Reads configuration from appsettings.json.")
+}
+
+ContainerDb(couchbase, "Couchbase Server", "Couchbase 7.x", "Document database with GSI indexes on (uniqueIdentifier, ust).")
+
+' External to API boundary
+Rel(angular_dashboard, cursor_controller, "Requests cursor-paginated data", "HTTPS / JSON")
+Rel(angular_dashboard, paged_controller, "Requests offset-paginated data", "HTTPS / JSON")
+Rel(telemetry_source, ingestion_service, "Submits telemetry batches", "HTTPS / JSON")
+
+' Controller to Service/Repository
+Rel(cursor_controller, cursor_repository, "Delegates keyset query execution")
+Rel(paged_controller, offset_repository, "Delegates offset query execution")
+Rel(seed_controller, ingestion_service, "Triggers batch data generation and ingestion")
+
+' Repository/Service to Infrastructure
+Rel(cursor_repository, connection_manager, "Obtains Couchbase collection reference")
+Rel(offset_repository, connection_manager, "Obtains Couchbase collection reference")
+Rel(ingestion_service, connection_manager, "Obtains Couchbase collection for upserts")
+
+' Infrastructure to Database
+Rel(connection_manager, couchbase, "Connects to cluster, manages bucket and collection lifecycle", "Couchbase .NET SDK")
+
+@enduml

@@ -1,0 +1,48 @@
+.query-form {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-title {
+  margin: 0 0 8px 0;
+  font-weight: 400;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.datetime-row {
+  flex-wrap: wrap;
+}
+
+.identifiers-field {
+  width: 100%;
+}
+
+.datetime-field {
+  flex: 1;
+  min-width: 220px;
+}
+
+.ms-field {
+  width: 100px;
+  flex-shrink: 0;
+}
+
+.form-error {
+  color: var(--mat-sys-error, #f44336);
+  font-size: 12px;
+  margin: -4px 0 8px 0;
+}
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}

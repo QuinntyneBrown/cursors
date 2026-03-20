@@ -1,0 +1,15 @@
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.csproj.AssemblyReference.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.AssemblyInfoInputs.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.AssemblyInfo.cs
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.csproj.CoreCompileInputs.cache
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\bin\Debug\net8.0\TelemetryPlatform.Infrastructure.deps.json
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\bin\Debug\net8.0\TelemetryPlatform.Infrastructure.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\bin\Debug\net8.0\TelemetryPlatform.Infrastructure.pdb
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\bin\Debug\net8.0\TelemetryPlatform.Core.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\bin\Debug\net8.0\TelemetryPlatform.Core.pdb
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\Telemetr.119BB65C.Up2Date
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\refint\TelemetryPlatform.Infrastructure.dll
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\TelemetryPlatform.Infrastructure.pdb
+C:\projects\cursors\src\TelemetryPlatform\TelemetryPlatform.Infrastructure\obj\Debug\net8.0\ref\TelemetryPlatform.Infrastructure.dll

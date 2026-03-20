@@ -1,0 +1,16 @@
+{
+  "name": "telemetry-platform-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end Playwright tests for TelemetryPlatform — traces to L1-5",
+  "private": true,
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:debug": "npx playwright test --debug",
+    "test:report": "npx playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0",
+    "typescript": "~5.5.0"
+  }
+}

@@ -1,0 +1,55 @@
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.toolbar-icon {
+  margin-right: 12px;
+}
+
+.toolbar-title {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+.toolbar-subtitle {
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.dashboard-content {
+  padding: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+
+  @media (max-width: 960px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.query-card {
+  grid-column: 1;
+}
+
+.chart-card {
+  grid-column: 2;
+
+  @media (max-width: 960px) {
+    grid-column: 1;
+  }
+}
+
+.table-card {
+  grid-column: 1 / -1;
+}

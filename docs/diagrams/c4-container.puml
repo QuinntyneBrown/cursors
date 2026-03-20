@@ -1,0 +1,35 @@
+@startuml C4_Container_Diagram
+' =============================================================================
+' C4 Container Diagram — Telemetry Data Platform
+' Requirement Trace: L2-6.3 → L1-6 (Architecture Documentation)
+' =============================================================================
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_TOP_DOWN()
+
+title C4 Container Diagram — Telemetry Data Platform
+
+Person(dashboard_user, "Dashboard User", "Human operator monitoring and querying telemetry data.")
+
+System_Ext(telemetry_source, "Telemetry Source", "External system publishing telemetry data at 10 Hz per unique identifier.")
+
+System_Boundary(platform_boundary, "Telemetry Data Platform") {
+
+    Container(angular_dashboard, "Angular Dashboard", "Angular 17, Angular Material, TypeScript", "Single-page application providing query forms, paginated data tables (cursor and offset modes), and time-series charts for telemetry visualization. Uses Material dark theme.")
+
+    Container(dotnet_api, ".NET Web API", "ASP.NET Core 8, C#", "RESTful API exposing cursor-based (/api/datapoints/cursor) and skip/offset (/api/datapoints/paged) pagination endpoints. Handles data ingestion, query execution, and seed operations.")
+
+    ContainerDb(couchbase, "Couchbase Server", "Couchbase 7.x, N1QL", "Document database storing telemetry data points in the 'telemetry' bucket. GSI indexes on (uniqueIdentifier, ust) support efficient keyset and range queries.")
+}
+
+' External relationships
+Rel(telemetry_source, dotnet_api, "Publishes telemetry batches", "HTTPS / JSON, 500 points per 100ms cycle")
+Rel(dashboard_user, angular_dashboard, "Queries and views telemetry data", "HTTPS / Browser")
+
+' Internal relationships
+Rel(angular_dashboard, dotnet_api, "Calls REST API for data queries and ingestion", "HTTPS / JSON")
+Rel(dotnet_api, couchbase, "Reads/writes data points, executes N1QL queries", "Couchbase SDK / N1QL")
+
+@enduml

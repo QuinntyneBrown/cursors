@@ -1,0 +1,25 @@
+@startuml C4_Context_Diagram
+' =============================================================================
+' C4 Context Diagram — Telemetry Data Platform
+' Requirement Trace: L2-6.2 → L1-6 (Architecture Documentation)
+' =============================================================================
+
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_WITH_LEGEND()
+LAYOUT_TOP_DOWN()
+
+title C4 Context Diagram — Telemetry Data Platform
+
+Person(dashboard_user, "Dashboard User", "Human operator monitoring telemetry data, querying time-series data points, and analyzing trends via the web dashboard.")
+
+System(telemetry_platform, "Telemetry Data Platform", "Ingests high-frequency telemetry data (10 Hz per channel), stores data points in a document database, and provides paginated query access through cursor-based and skip/offset APIs.")
+
+System_Ext(telemetry_source, "Telemetry Source", "External system publishing telemetry data at 10 Hz per unique identifier. Produces up to 5,000 data points per second across 500 channels.")
+
+' Relationships
+Rel(telemetry_source, telemetry_platform, "Publishes telemetry data points", "HTTPS / JSON, 10 Hz per channel")
+Rel(dashboard_user, telemetry_platform, "Queries and visualizes telemetry data", "HTTPS / Browser")
+Rel(telemetry_platform, dashboard_user, "Returns paginated data points, charts, and tables", "HTTPS / JSON + HTML")
+
+@enduml
